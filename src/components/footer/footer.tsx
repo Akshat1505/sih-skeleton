@@ -1,45 +1,48 @@
+// src/components/footer/footer.tsx
 import { FooterBlur } from "@/components/footer/footer-blur";
-import { XIcon, LinkedInIcon, GithubIcon } from "@/components/footer/icons";
+// We are no longer using social media icons, so this import can be removed.
+// import { XIcon, LinkedInIcon, GithubIcon } from "@/components/footer/icons";
 import Link from "next/link";
 
+// --- New, Relevant Links for the Mental Health Platform ---
 const links = [
   {
-    title: "Acme",
+    title: "Platform",
     links: [
-      {
-        label: "Download App",
-        href: "https://apps.apple.com/",
-        title: "Download the app from the App Store",
-      },
       {
         label: "Features",
         href: "/#features",
-        title: "See our features",
+        title: "Explore our platform features",
       },
       {
-        label: "Pricing",
-        href: "/pricing",
-        title: "View pricing",
+        label: "Self-Assessment",
+        href: "/screening",
+        title: "Take a confidential screening test",
+      },
+      {
+        label: "Peer Forum",
+        href: "/forum",
+        title: "Visit the anonymous peer support forum",
       },
     ],
   },
   {
-    title: "Products",
+    title: "Resources",
     links: [
       {
-        label: "For Android",
-        href: "https://play.google.com/store",
-        title: "Download on Android",
+        label: "Resource Hub",
+        href: "/resources",
+        title: "Access articles, videos, and audio guides",
       },
       {
-        label: "For iPhone",
-        href: "https://apps.apple.com/",
-        title: "Download on iOS",
+        label: "FAQs",
+        href: "/#faqs",
+        title: "Find answers to common questions",
       },
     ],
   },
   {
-    title: "Company",
+    title: "Legal",
     links: [
       {
         label: "Terms & Conditions",
@@ -51,46 +54,21 @@ const links = [
         href: "/privacy-policy",
         title: "Read our Privacy Policy",
       },
-      {
-        label: "Refund Policy",
-        href: "/refund-policy",
-        title: "Read our Refund Policy",
-      },
     ],
   },
   {
-    title: "Follow Us",
+    title: "Get Help", // A crucial section for this type of app
     links: [
-      {
-        label: (
-          <div className="flex items-center gap-2">
-            <XIcon className="h-4 w-4" />
-            <span>Twitter</span>
-          </div>
-        ),
-        href: "https://x.com/",
-        title: "Follow us on Twitter",
-      },
-      {
-        label: (
-          <div className="flex items-center gap-2">
-            <LinkedInIcon className="h-4 w-4" />
-            <span>LinkedIn</span>
-          </div>
-        ),
-        href: "https://www.linkedin.com/",
-        title: "Connect with us on LinkedIn",
-      },
-      {
-        label: (
-          <div className="flex items-center gap-2">
-            <GithubIcon className="h-4 w-4" />
-            <span>Github</span>
-          </div>
-        ),
-        href: "https://github.com/",
-        title: "View our GitHub repository",
-      },
+        {
+            label: "Campus Counselling",
+            href: "/booking", // Direct link to the booking page
+            title: "Book an appointment with a campus counsellor",
+        },
+        {
+            label: "Emergency Helpline",
+            href: "tel:988", // Example: US Suicide & Crisis Lifeline. Update if needed for your region.
+            title: "Call an emergency helpline immediately",
+        },
     ],
   },
 ];
@@ -101,15 +79,15 @@ export function Footer() {
       <FooterBlur />
       <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-8 px-6 tracking-tight md:grid-cols-4">
         {links.map((link) => (
-          <div key={link.title} className="mb-10 text-center">
+          <div key={link.title} className="mb-10 text-center md:text-left">
             <h3 className="text-muted-foreground mb-8">{link.title}</h3>
-            <ul className="flex flex-col items-center gap-8">
+            <ul className="flex flex-col items-center md:items-start gap-8">
               {link.links.map((link, index) => (
                 <li key={index}>
                   <Link
                     href={link.href}
                     title={link.title}
-                    target={link.href.startsWith("https://") ? "_blank" : undefined}
+                    target={link.href.startsWith("https://") || link.href.startsWith("tel:") ? "_blank" : undefined}
                   >
                     {link.label}
                   </Link>
