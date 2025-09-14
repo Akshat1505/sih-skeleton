@@ -8,6 +8,7 @@ import { Hero } from "@/components/hero/hero";
 import { Quote } from "@/components/quote/quote";
 import { Showcase } from "@/components/showcase/showcase";
 import { useRedirectWarning } from "@/lib/redirect";
+import { SelfAssessment } from "@/components/selfAsses/SelfAssessment";
 
 export default function Home() {
   useRedirectWarning();
@@ -21,6 +22,7 @@ export default function Home() {
       <Features />
       <FAQs />
       <Footer />
+      <SelfAssessment/>
     </>
   );
 }

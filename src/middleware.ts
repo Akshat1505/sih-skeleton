@@ -8,12 +8,7 @@ const isPublicRoute = createRouteMatcher([
     '/sign-up(.*)',
 ]);
 
-export default clerkMiddleware((auth, req) => {
-  // Protect all routes that are not public
-  if (!isPublicRoute(req)) {
-    auth().protect();
-  }
-});
+export default clerkMiddleware();
 
 export const config = {
   // The following matcher runs middleware on all routes
