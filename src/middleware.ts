@@ -6,6 +6,7 @@ const isPublicRoute = createRouteMatcher([
     '/',
     '/sign-in(.*)', // The (.*) wildcard matches /sign-in and any sub-paths
     '/sign-up(.*)',
+    '/admin(.*)',
 ]);
 
 export default clerkMiddleware((auth, req) => {
