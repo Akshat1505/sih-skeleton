@@ -16,7 +16,7 @@ const links = [
       },
       {
         label: "Self-Assessment",
-        href: "/screening",
+        href: "/self-assessment",
         title: "Take a confidential screening test",
       },
       {
@@ -38,21 +38,6 @@ const links = [
         label: "FAQs",
         href: "/#faqs",
         title: "Find answers to common questions",
-      },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      {
-        label: "Terms & Conditions",
-        href: "/terms-and-conditions",
-        title: "Read our Terms & Conditions",
-      },
-      {
-        label: "Privacy Policy",
-        href: "/privacy-policy",
-        title: "Read our Privacy Policy",
       },
     ],
   },
