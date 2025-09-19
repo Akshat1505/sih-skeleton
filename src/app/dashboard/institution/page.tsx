@@ -59,7 +59,7 @@ export default async function InstitutionDashboardPage() {
             🏥 Institution Admin Dashboard
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Manage your institution's mental health services and support student wellbeing across your campus.
+          {"Manage your institution's mental health services and support student wellbeing across your campus."}
           </p>
         </div>
 

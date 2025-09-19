@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { User, School, Phone, Calendar, Save } from "lucide-react";
+import { User, School, Save } from "lucide-react";
 
 interface SettingsTabProps {
   user: any;
@@ -41,7 +41,7 @@ export default function SettingsTab({ user }: SettingsTabProps) {
       } else {
         alert('Error updating profile. Please try again.');
       }
-    } catch (error) {
+    } catch {
       alert('Error updating profile. Please try again.');
     } finally {
       setIsLoading(false);
@@ -187,7 +187,7 @@ export default function SettingsTab({ user }: SettingsTabProps) {
                 </div>
               ) : (
                 <p className="text-sm text-gray-600">
-                  Contact your institution admin to get added to your university's Calmly platform.
+                {"Contact your institution admin to get added to your university's Calmly platform."}
                 </p>
               )}
             </div>
