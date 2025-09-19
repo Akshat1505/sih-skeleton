@@ -20,20 +20,16 @@ export function MobileNav({ items, className }: Props) {
   return (
     <nav className={cn("flex w-full max-w-7xl items-center justify-between gap-4", className)}>
       <Link href="/">
-        <Image src="/logo.svg" alt="MindWell Logo" width={100} height={25} />
+        <Image src="/logo.png" alt="MindWell Logo" width={100} height={25} />
       </Link>
       <div className="flex items-center gap-2">
         {session && (
-          <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center cursor-pointer" 
-               onClick={() => signOut({ callbackUrl: "/" })}>
+          <div
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gray-300"
+            onClick={() => signOut({ callbackUrl: "/" })}
+          >
             {session.user?.image ? (
-              <Image 
-                src={session.user.image} 
-                alt="User" 
-                width={32} 
-                height={32} 
-                className="rounded-full"
-              />
+              <Image src={session.user.image} alt="User" width={32} height={32} className="rounded-full" />
             ) : (
               <span className="text-sm font-semibold text-gray-600">
                 {session.user?.name?.charAt(0) || session.user?.email?.charAt(0) || "U"}
@@ -59,10 +55,7 @@ export function MobileNav({ items, className }: Props) {
             ) : (
               <>
                 <Link href="/dashboard-redirect">My Dashboard</Link>
-                <button 
-                  onClick={() => signOut({ callbackUrl: "/" })}
-                  className="text-left text-red-600"
-                >
+                <button onClick={() => signOut({ callbackUrl: "/" })} className="text-left text-red-600">
                   Sign Out
                 </button>
               </>
@@ -73,4 +66,3 @@ export function MobileNav({ items, className }: Props) {
     </nav>
   );
 }
-

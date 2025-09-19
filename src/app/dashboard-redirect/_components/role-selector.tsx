@@ -1,8 +1,8 @@
 'use client'
-
 import { useState, useTransition } from 'react'
 import { User, Building2, Heart, Shield, Users, BarChart3, Loader2 } from 'lucide-react'
 import { setUserRole } from '../actions'
+import { useRouter } from 'next/navigation'
 import { Sansita } from 'next/font/google'
 
 const sansita = Sansita({
@@ -15,6 +15,7 @@ export function RoleSelector() {
   const [selectedRole, setSelectedRole] = useState<'STUDENT' | 'INSTITUTION_ADMIN' | null>(null)
   const [isPending, startTransition] = useTransition()
   const [error, setError] = useState<string | null>(null)
+  const router = useRouter()
 
   const handleRoleSelect = (role: 'STUDENT' | 'INSTITUTION_ADMIN') => {
     console.log('🔍 Role selected:', role)
@@ -28,7 +29,15 @@ export function RoleSelector() {
     console.log('🔍 Starting role assignment for:', selectedRole)
     startTransition(async () => {
       try {
-        await setUserRole(selectedRole)
+        const result = await setUserRole(selectedRole)
+        if (result.success) {
+          // Handle redirect based on role
+          if (selectedRole === 'STUDENT') {
+            router.push('/onboarding/student')
+          } else if (selectedRole === 'INSTITUTION_ADMIN') {
+            router.push('/onboarding/institution')
+          }
+        }
       } catch (error) {
         console.error('❌ Error setting role:', error)
         setError('Failed to set role. Please try again.')
@@ -69,7 +78,7 @@ export function RoleSelector() {
                 <User className="w-10 h-10 text-blue-600" />
               </div>
               <h2 className="text-2xl font-bold text-gray-900 mb-2">
-              {"I'm a Student"}
+                {"I'm a Student"}
               </h2>
               <p className="text-gray-600">
                 Access mental health resources and support tools
@@ -101,7 +110,6 @@ export function RoleSelector() {
               </div>
             </div>
           </div>
-
 
           {/* Institution Admin Role Card */}
           <div 

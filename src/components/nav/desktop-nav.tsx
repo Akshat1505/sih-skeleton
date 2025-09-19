@@ -23,12 +23,12 @@ export function DesktopNav({ items, className }: Props) {
   const { data: session } = useSession();
 
   return (
-    <nav className={cn("flex flex-row max-w-6xl mx-auto justify-center space-x-32", className)}>
+    <nav className={cn("mx-auto flex max-w-6xl flex-row justify-center space-x-32", className)}>
       <Link href="/">
-        <Image src="/logo.svg" alt="Calmly Logo" width={110} height={28}/>
+        <Image src="/logo.png" alt="Calmly Logo" width={110} height={28} />
       </Link>
       <NavigationMenu>
-        <NavigationMenuList className="bg-white rounded-full">
+        <NavigationMenuList className="rounded-full bg-white">
           {items.map((item) => (
             <NavigationMenuItem key={item.href}>
               <NavigationMenuLink href={item.href}>{item.label}</NavigationMenuLink>
@@ -44,19 +44,15 @@ export function DesktopNav({ items, className }: Props) {
         ) : (
           <>
             <Button asChild variant="outline" className="rounded-full">
-               <Link href="/dashboard-redirect">My Dashboard</Link>
+              <Link href="/dashboard-redirect">My Dashboard</Link>
             </Button>
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center cursor-pointer" 
-                   onClick={() => signOut({ callbackUrl: "/" })}>
+              <div
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-gray-300"
+                onClick={() => signOut({ callbackUrl: "/" })}
+              >
                 {session.user?.image ? (
-                  <Image 
-                    src={session.user.image} 
-                    alt="User" 
-                    width={32} 
-                    height={32} 
-                    className="rounded-full"
-                  />
+                  <Image src={session.user.image} alt="User" width={32} height={32} className="rounded-full" />
                 ) : (
                   <span className="text-sm font-semibold text-gray-600">
                     {session.user?.name?.charAt(0) || session.user?.email?.charAt(0) || "U"}
@@ -70,4 +66,3 @@ export function DesktopNav({ items, className }: Props) {
     </nav>
   );
 }
-
