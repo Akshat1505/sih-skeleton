@@ -27,7 +27,7 @@ export function Hero() {
           Confidential support, self-help tools, and professional guidance, all in one place.
         </p>
         <Button className="mb-10 w-fit bg-black text-white hover:invert rounded-full hover:scale-[0.98]" size="lg" asChild>
-          <Link href="/screening">Take a Self-Assessment</Link>
+          <Link href="/self-assessment">Take a Self-Assessment</Link>
         </Button>
         <Image src="/app-image-2.jpg" className="rounded-2xl" alt="Hero" width={760} height={445} />
       </div>
