@@ -9,7 +9,7 @@ const navItems = [
   },
   {
     label: "Resources",
-    href: "/#resources",
+    href: "/resources",
   },
   {
     label: "Forum",
