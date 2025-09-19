@@ -1,6 +1,7 @@
+"use client";
 import { Drawer, DrawerContent, DrawerTrigger, DrawerTitle } from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
-import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs"; // Import Clerk components
+import { useSession, signOut } from "next-auth/react";
 import { Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,16 +15,32 @@ type Props = {
 };
 
 export function MobileNav({ items, className }: Props) {
+  const { data: session } = useSession();
+
   return (
     <nav className={cn("flex w-full max-w-7xl items-center justify-between gap-4", className)}>
       <Link href="/">
         <Image src="/logo.svg" alt="MindWell Logo" width={100} height={25} />
       </Link>
-
       <div className="flex items-center gap-2">
-        <SignedIn>
-            <UserButton afterSignOutUrl="/" />
-        </SignedIn>
+        {session && (
+          <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center cursor-pointer" 
+               onClick={() => signOut({ callbackUrl: "/" })}>
+            {session.user?.image ? (
+              <Image 
+                src={session.user.image} 
+                alt="User" 
+                width={32} 
+                height={32} 
+                className="rounded-full"
+              />
+            ) : (
+              <span className="text-sm font-semibold text-gray-600">
+                {session.user?.name?.charAt(0) || session.user?.email?.charAt(0) || "U"}
+              </span>
+            )}
+          </div>
+        )}
         <Drawer direction="top">
           <DrawerTrigger className="relative -m-2 cursor-pointer p-2">
             <span className="sr-only">Open menu</span>
@@ -37,16 +54,23 @@ export function MobileNav({ items, className }: Props) {
               </Link>
             ))}
             <hr className="my-2" />
-            {/* --- Clerk Auth Links for Mobile --- */}
-            <SignedOut>
-                <Link href="/sign-in">Sign In</Link>
-            </SignedOut>
-            <SignedIn>
-                <Link href="/screening">My Dashboard</Link>
-            </SignedIn>
+            {!session ? (
+              <Link href="/sign-in">Sign In</Link>
+            ) : (
+              <>
+                <Link href="/dashboard-redirect">My Dashboard</Link>
+                <button 
+                  onClick={() => signOut({ callbackUrl: "/" })}
+                  className="text-left text-red-600"
+                >
+                  Sign Out
+                </button>
+              </>
+            )}
           </DrawerContent>
         </Drawer>
       </div>
     </nav>
   );
 }
+

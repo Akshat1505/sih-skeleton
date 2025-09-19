@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -6,7 +7,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
-import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs";
+import { useSession, signOut } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -19,6 +20,8 @@ type Props = {
 };
 
 export function DesktopNav({ items, className }: Props) {
+  const { data: session } = useSession();
+
   return (
     <nav className={cn("flex flex-row max-w-6xl mx-auto justify-center space-x-32", className)}>
       <Link href="/">
@@ -33,20 +36,38 @@ export function DesktopNav({ items, className }: Props) {
           ))}
         </NavigationMenuList>
       </NavigationMenu>
-
       <div className="flex items-center gap-4">
-        <SignedOut>
+        {!session ? (
           <Button asChild className="rounded-full hover:scale-[0.98]">
             <Link href="/sign-in">Sign In</Link>
           </Button>
-        </SignedOut>
-        <SignedIn>
-          <Button asChild variant="outline" className="rounded-full">
-             <Link href="/screening">My Dashboard</Link>
-          </Button>
-          <UserButton afterSignOutUrl="/" />
-        </SignedIn>
+        ) : (
+          <>
+            <Button asChild variant="outline" className="rounded-full">
+               <Link href="/dashboard-redirect">My Dashboard</Link>
+            </Button>
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center cursor-pointer" 
+                   onClick={() => signOut({ callbackUrl: "/" })}>
+                {session.user?.image ? (
+                  <Image 
+                    src={session.user.image} 
+                    alt="User" 
+                    width={32} 
+                    height={32} 
+                    className="rounded-full"
+                  />
+                ) : (
+                  <span className="text-sm font-semibold text-gray-600">
+                    {session.user?.name?.charAt(0) || session.user?.email?.charAt(0) || "U"}
+                  </span>
+                )}
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </nav>
   );
 }
+
