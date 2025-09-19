@@ -15,6 +15,7 @@ const tabs = [
   { id: 'booking', name: 'Book Therapist', icon: Calendar },
   { id: 'chat', name: 'AI Support', icon: MessageCircle },
   { id: 'settings', name: 'Account Settings', icon: Settings },
+  // { id: 'chatbot', name: 'Calmly Chat', icon: MessageCircle }
 ];
 
 export default function StudentDashboardTabs({ user }: DashboardTabsProps) {

@@ -90,11 +90,10 @@ model User {
   // Existing relations
   phq9Scores  PHQ9Score[]
   gad7Scores  GAD7Score[]
-  chatHistory ChatHistory?
   bookings    Booking[]
   accounts    Account[]
   sessions    Session[]
-
+  chatHistories  ChatHistory[]
   @@map("users")
 }
 

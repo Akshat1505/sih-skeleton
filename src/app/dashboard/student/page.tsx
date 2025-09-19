@@ -35,7 +35,7 @@ export default async function StudentDashboardPage() {
         take: 5,
       },
       institution: true,
-      chatHistory: true, // Remove the nested messages include
+      chatHistories: true, // Remove the nested messages include
     },
   });
 
