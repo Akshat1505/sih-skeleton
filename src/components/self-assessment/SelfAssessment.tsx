@@ -96,7 +96,7 @@ export function SelfAssessment({ user }: { user: User }) {
     return (
         <div className={styles.wrapper}>
             <div className={styles.backgroundBlur} />
-            <div className={`${styles.container} max-w-3xl px-6 sm:px-12 py-10 backdrop-blur-3xl opacity-45 rounded-2xl border-1 border-gray-200`}>
+            <div className={`${styles.container} max-w-3xl px-6 sm:px-12 py-10 backdrop-blur-3xl rounded-2xl border-1 border-gray-200`}>
                 <Link href="/" className="flex flex-col items-center space-y-5">
                     <Image src="/icon.png" alt="Calmly Logo" width={48} height={48} />
                     <h1 className="text-4xl font-light tracking-tight text-gray-800 mb-2 select-none">Calmly</h1>
