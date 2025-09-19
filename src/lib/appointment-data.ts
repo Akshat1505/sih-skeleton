@@ -34,7 +34,7 @@ export const mockAppointments: Appointment[] = [
   {"id":"appt_019","anonymizedUserId":"usr_c9d1e3f5","counselorName":"Dr. Anya Sharma","date":"2025-09-25","time":"10:00 AM","status":"Pending"},
   {"id":"appt_020","anonymizedUserId":"usr_s5t7u9v1","counselorName":"Rohan Verma","date":"2025-09-26","time":"11:00 AM","status":"On Hold"},
   {"id":"appt_021","anonymizedUserId":"usr_i1j3k5l7","counselorName":"Dr. Anya Sharma","date":"2025-09-26","time":"02:00 PM","status":"Completed"},
-  {"id":"appt_022","anonymizedUserId":"usr_y7z9a1b3","cuncelorName":"Rohan Verma","date":"2025-09-29","time":"01:00 PM","status":"Pending"},
+  {"id":"appt_022","anonymizedUserId":"usr_y7z9a1b3","counselorName":"Rohan Verma","date":"2025-09-29","time":"01:00 PM","status":"Pending"},
   {"id":"appt_023","anonymizedUserId":"usr_k9l1m3n5","counselorName":"Dr. Anya Sharma","date":"2025-09-29","time":"03:00 PM","status":"Approved"},
   {"id":"appt_024","anonymizedUserId":"usr_e9f1g3h5","counselorName":"Rohan Verma","date":"2025-09-30","time":"09:00 AM","status":"Pending"},
   {"id":"appt_025","anonymizedUserId":"usr_m7n9o1p3","counselorName":"Dr. Anya Sharma","date":"2025-09-30","time":"10:00 AM","status":"On Hold"},

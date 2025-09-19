@@ -42,7 +42,7 @@ export function DesktopNav({ items, className }: Props) {
         </SignedOut>
         <SignedIn>
           <Button asChild variant="outline" className="rounded-full">
-             <Link href="/screening">My Dashboard</Link>
+             <Link href="/admin">My Dashboard</Link>
           </Button>
           <UserButton afterSignOutUrl="/" />
         </SignedIn>
