@@ -40,12 +40,12 @@ export default async function SignInPage() {
                 <span>A Safe Space to Talk</span>
               </div>
 
-              <h1 className="text-5xl leading-tight font-bold text-gray-900 lg:text-6xl">
+              <h1 className="text-3xl leading-tight font-bold text-gray-900 lg:text-5xl">
                 Your Mental Wellness
                 <span className="block text-gray-400">Starts Here.</span>
               </h1>
 
-              <p className="text-xl leading-relaxed text-gray-600">
+              <p className="text-lg leading-relaxed text-gray-600">
                 From immediate AI support to confidential booking with professionals, we provide the tools you need to
                 feel heard and supported.
               </p>
@@ -64,7 +64,7 @@ export default async function SignInPage() {
                     />
                   </svg>
                 </div>
-                <div className="text-2xl font-bold text-gray-900">24/7</div>
+                <div className="text-xl font-bold text-gray-900">24/7</div>
                 <div className="text-sm text-gray-600">AI Support</div>
               </div>
 
@@ -79,7 +79,7 @@ export default async function SignInPage() {
                     />
                   </svg>
                 </div>
-                <div className="text-2xl font-bold text-gray-900">100%</div>
+                <div className="text-xl font-bold text-gray-900">100%</div>
                 <div className="text-sm text-gray-600">Confidential</div>
               </div>
 
@@ -94,7 +94,7 @@ export default async function SignInPage() {
                     />
                   </svg>
                 </div>
-                <div className="text-2xl font-bold text-gray-900">Regional</div>
+                <div className="text-xl font-bold text-gray-900">Regional</div>
                 <div className="text-sm text-gray-600">Languages</div>
               </div>
             </div>
