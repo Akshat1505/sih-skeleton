@@ -22,7 +22,7 @@ export default function ResourcesPage() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 space-y-8 lg:space-y-0 mt-12">
 
-                    <div className="lg:col-span-2 space-y-8">
+                    <div className="lg:col-span-1 space-y-8">
                         {largeCategories.map(category => (
                             <ResourceSection key={category.id} category={category} />
                         ))}
@@ -35,6 +35,7 @@ export default function ResourcesPage() {
                     ))}
                 </div>
 
+                <SelfCareTips />
                 {/* Additional Resources - Second Row */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {smallCategories.slice(2).map(category => (
@@ -43,7 +44,6 @@ export default function ResourcesPage() {
                 </div>
 
                 <CrisisResources />
-                <SelfCareTips />
             </div>
         </div>
     );
