@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Toaster } from "sonner";
-// import { ClerkProvider } from '@clerk/nextjs';
 import { Providers } from "./providers";
 import "./globals.css";
 
