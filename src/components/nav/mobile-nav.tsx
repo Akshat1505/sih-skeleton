@@ -55,7 +55,7 @@ export function MobileNav({ items, className }: Props) {
             ) : (
               <>
                 <Link href="/dashboard-redirect">My Dashboard</Link>
-                <button onClick={() => signOut({ callbackUrl: "/" })} className="text-left text-red-600">
+                <button onClick={() => signOut({ callbackUrl: "/" })} className="cursor-pointer text-left text-red-600">
                   Sign Out
                 </button>
               </>

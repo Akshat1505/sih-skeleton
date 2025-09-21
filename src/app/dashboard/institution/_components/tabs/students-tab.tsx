@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { User, Search, ChevronDown, Loader2, AlertTriangle } from "lucide-react";
 import { getStudentDetails } from "../actions/studentActions";
-import { ResponsiveContainer, LineChart as RechartsLineChart, XAxis, YAxis, Tooltip, Legend, Line } from 'recharts';
+import { ResponsiveContainer, LineChart as RechartsLineChart, XAxis, YAxis, Tooltip, Legend, Line } from "recharts";
 
 // Main Component
 export default function StudentsTab({ institution }: { institution: any }) {
@@ -31,25 +31,25 @@ export default function StudentsTab({ institution }: { institution: any }) {
   };
 
   const filteredStudents = institution.users.filter((student: any) =>
-    student.anonymousUsername.toLowerCase().includes(searchTerm.toLowerCase())
+    student.anonymousUsername.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
-    <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+    <div className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm">
       {/* Header and Search */}
-      <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+      <div className="mb-6 flex flex-col items-center justify-between gap-4 md:flex-row">
         <div>
           <h2 className="text-2xl font-bold text-gray-800">Student Overview</h2>
           <p className="text-gray-500">Click on a student to view their anonymized report.</p>
         </div>
         <div className="relative w-full md:w-auto">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <Search className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-gray-400" />
           <input
             type="text"
             placeholder="Search by anonymous ID..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full md:w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-lg border border-gray-300 py-2 pr-4 pl-10 focus:ring-2 focus:ring-blue-500 md:w-64"
           />
         </div>
       </div>
@@ -58,28 +58,34 @@ export default function StudentsTab({ institution }: { institution: any }) {
       <div className="space-y-3">
         {filteredStudents.length > 0 ? (
           filteredStudents.map((student: any) => (
-            <div key={student.id} className="border border-gray-200 rounded-xl">
+            <div key={student.id} className="rounded-xl border border-gray-200">
               <button
                 onClick={() => handleStudentClick(student.id)}
-                className="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 transition rounded-xl"
+                className="flex w-full cursor-pointer items-center justify-between rounded-xl bg-gray-50 p-4 transition hover:bg-gray-100"
               >
                 <div className="flex items-center space-x-4">
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                    <User className="w-5 h-5 text-blue-600" />
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-100">
+                    <User className="h-5 w-5 text-blue-600" />
                   </div>
                   <div>
                     <p className="font-mono text-sm font-medium text-gray-700">{student.anonymousUsername}</p>
-                    <p className="text-xs text-gray-500 text-left">Joined: {new Date(student.createdAt).toLocaleDateString()}</p>
+                    <p className="text-left text-xs text-gray-500">
+                      Joined: {new Date(student.createdAt).toLocaleDateString()}
+                    </p>
                   </div>
                 </div>
-                <ChevronDown className={`w-5 h-5 text-gray-500 transition-transform ${expandedStudentId === student.id ? 'rotate-180' : ''}`} />
+                <ChevronDown
+                  className={`h-5 w-5 text-gray-500 transition-transform ${expandedStudentId === student.id ? "rotate-180" : ""}`}
+                />
               </button>
 
               {/* Expanded View */}
               {expandedStudentId === student.id && (
-                <div className="p-4 border-t border-gray-200">
+                <div className="border-t border-gray-200 p-4">
                   {isLoadingDetails ? (
-                    <div className="flex justify-center items-center h-48"><Loader2 className="w-8 h-8 animate-spin text-blue-500" /></div>
+                    <div className="flex h-48 items-center justify-center">
+                      <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+                    </div>
                   ) : (
                     <StudentDetailView details={details} />
                   )}
@@ -88,7 +94,7 @@ export default function StudentsTab({ institution }: { institution: any }) {
             </div>
           ))
         ) : (
-          <div className="text-center py-12 border-2 border-dashed border-gray-200 rounded-xl">
+          <div className="rounded-xl border-2 border-dashed border-gray-200 py-12 text-center">
             <p className="text-gray-500">{searchTerm ? "No students found." : "No students have registered yet."}</p>
           </div>
         )}
@@ -116,34 +122,44 @@ const StudentDetailView = ({ details }: { details: any }) => {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {/* Guardian Contact */}
-        <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-lg">
-          <h4 className="font-semibold text-yellow-800 flex items-center mb-2">
-            <AlertTriangle className="w-5 h-5 mr-2" /> Guardian Contact Info
+        <div className="rounded-lg border border-yellow-200 bg-yellow-50 p-4">
+          <h4 className="mb-2 flex items-center font-semibold text-yellow-800">
+            <AlertTriangle className="mr-2 h-5 w-5" /> Guardian Contact Info
           </h4>
-          <p className="text-sm text-gray-700"><strong>Name:</strong> {details.emergencyContact || 'Not Provided'}</p>
-          <p className="text-sm text-gray-700"><strong>Phone:</strong> {details.emergencyPhone || 'Not Provided'}</p>
-          <p className="text-xs text-gray-500 mt-2">Use this information responsibly and only in case of a mental health emergency.</p>
+          <p className="text-sm text-gray-700">
+            <strong>Name:</strong> {details.emergencyContact || "Not Provided"}
+          </p>
+          <p className="text-sm text-gray-700">
+            <strong>Phone:</strong> {details.emergencyPhone || "Not Provided"}
+          </p>
+          <p className="mt-2 text-xs text-gray-500">
+            Use this information responsibly and only in case of a mental health emergency.
+          </p>
         </div>
-        
+
         {/* Latest Scores */}
-        <div className="bg-gray-50 border border-gray-200 p-4 rounded-lg">
-          <h4 className="font-semibold text-gray-700 mb-2">Latest Scores</h4>
-          <p className="text-sm text-gray-700"><strong>PHQ-9 (Depression):</strong> {latestPHQ9?.score ?? 'N/A'}</p>
-          <p className="text-sm text-gray-700"><strong>GAD-7 (Anxiety):</strong> {latestGAD7?.score ?? 'N/A'}</p>
+        <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+          <h4 className="mb-2 font-semibold text-gray-700">Latest Scores</h4>
+          <p className="text-sm text-gray-700">
+            <strong>PHQ-9 (Depression):</strong> {latestPHQ9?.score ?? "N/A"}
+          </p>
+          <p className="text-sm text-gray-700">
+            <strong>GAD-7 (Anxiety):</strong> {latestGAD7?.score ?? "N/A"}
+          </p>
         </div>
       </div>
 
       {/* Improvement Graph */}
       <div>
-        <h4 className="font-semibold text-gray-700 mb-4">Assessment Score Trends</h4>
+        <h4 className="mb-4 font-semibold text-gray-700">Assessment Score Trends</h4>
         <div className="h-64 w-full">
           <ResponsiveContainer>
             <RechartsLineChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
               <XAxis dataKey="name" fontSize={12} />
               <YAxis domain={[0, 27]} fontSize={12} />
-              <Tooltip contentStyle={{ borderRadius: '0.5rem', border: '1px solid #e5e7eb' }} />
+              <Tooltip contentStyle={{ borderRadius: "0.5rem", border: "1px solid #e5e7eb" }} />
               <Legend wrapperStyle={{ fontSize: "14px" }} />
               <Line type="monotone" dataKey="PHQ-9" stroke="#3b82f6" strokeWidth={2} />
               <Line type="monotone" dataKey="GAD-7" stroke="#10b981" strokeWidth={2} />
